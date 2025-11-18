@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B Akshay - Portfolio</title>
+    <style>
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+
+        body {
+            color: #00ff41;
+            overflow-x: hidden;
+            background: #0a0a0a;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            height: 100vh;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(41, 4, 115, 0.6) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 0, 128, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(0, 195, 255, 0.4) 0%, transparent 50%),
+                linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            flex: 1;
+            text-align: left;
+            padding-left: 50px;
+            z-index: 1;
+        }
+
+        .glitch {
+            font-size: 4.5rem;
+            font-weight: 700;
+            position: relative;
+            text-shadow: 
+                0.05em 0 0 rgba(255, 0, 0, 0.75),
+                -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
+                0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            animation: glitch 2s infinite;
+            margin-bottom: 1rem;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            animation: glitch-effect 3s infinite;
+            color: #ff0080;
+            left: 2px;
+            text-shadow: -1px 0 #ff0080;
+            clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+        }
+
+        .glitch::after {
+            animation: glitch-effect 2s infinite;
+            color: #00ffff;
+            left: -2px;
+            text-shadow: 1px 0 #00ffff;
+            clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+        }
+
+        @keyframes glitch-effect {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        .title-3d {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            color: #00ffff;
+            text-shadow: 
+                0 0 5px #00ffff,
+                0 0 10px #00ffff,
+                0 0 20px #00ffff,
+                0 0 40px #00ffff,
+                0 0 80px #00ffff;
+            animation: neon-pulse 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes neon-pulse {
+            from {
+                text-shadow: 
+                    0 0 5px #00ffff,
+                    0 0 10px #00ffff,
+                    0 0 20px #00ffff;
+            }
+            to {
+                text-shadow: 
+                    0 0 10px #00ffff,
+                    0 0 20px #00ffff,
+                    0 0 30px #00ffff,
+                    0 0 40px #00ffff;
+            }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #00ff41;
+            position: relative;
+            z-index: 1;
+            min-height: 120px;
+        }
+
+        .know-more {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-top: 2rem;
+            color: #ff0080;
+            text-shadow: 
+                0 0 5px #ff0080,
+                0 0 10px #ff0080,
+                0 0 20px #ff0080,
+                0 0 40px #ff0080;
+            animation: neon-flicker 2s ease-in-out infinite alternate;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .know-more:hover {
+            transform: scale(1.1);
+            text-shadow: 
+                0 0 10px #ff0080,
+                0 0 20px #ff0080,
+                0 0 40px #ff0080,
+                0 0 80px #ff0080;
+        }
+
+        @keyframes neon-flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                text-shadow: 
+                    0 0 5px #ff0080,
+                    0 0 10px #ff0080,
+                    0 0 20px #ff0080,
+                    0 0 40px #ff0080;
+                opacity: 1;
+            }
+            20%, 24%, 55% {
+                text-shadow: none;
+                opacity: 0.8;
+            }
+        }
+
+        /* ===== LAPTOP STYLES ===== */
+        .laptop-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-right: 50px;
+            z-index: 1;
+        }
+
+        .laptop {
+            width: 400px;
+            height: 280px;
+            background: #333;
+            border-radius: 15px 15px 0 0;
+            position: relative;
+            box-shadow: 
+                0 0 20px #00ffff,
+                0 0 40px rgba(0, 255, 255, 0.5),
+                inset 0 0 20px rgba(0, 0, 0, 0.8);
+            border: 2px solid #00ffff;
+        }
+
+        .laptop::before {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 450px;
+            height: 20px;
+            background: #222;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .laptop::after {
+            content: "";
+            position: absolute;
+            top: 108%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 10px;
+            background: #111;
+            border-radius: 0 0 5px 5px;
+        }
+
+        .laptop-screen {
+            width: 380px;
+            height: 240px;
+            background: #0a0a0a;
+            margin: 10px auto;
+            border: 1px solid #00ff41;
+            overflow: hidden;
+            position: relative;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: #00ff41;
+            padding: 10px;
+        }
+
+        .code-line {
+            animation: type 0.1s linear;
+            white-space: nowrap;
+            overflow: hidden;
+            margin-bottom: 2px;
+        }
+
+        @keyframes type {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        /* ===== GRID & SCAN LINE ===== */
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(rgba(0, 255, 65, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 65, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #00ff41, transparent);
+            animation: scan 3s linear infinite;
+            z-index: 2;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-section {
+            display: none;
+            height: 100vh;
+            background: 
+                radial-gradient(circle at 80% 20%, rgba(255, 0, 128, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(0, 195, 255, 0.3) 0%, transparent 50%),
+                linear-gradient(45deg, #0a0a0a 0%, #1a1a2e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .topics-container {
+            display: flex;
+            height: 100vh;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+        }
+
+        .topic-slide {
+            flex: 0 0 100vw;
+            height: 100vh;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+            position: relative;
+        }
+
+        .topic-card {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #00ff41;
+            border-radius: 15px;
+            padding: 40px;
+            width: 80%;
+            max-width: 500px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px #00ff41, 0 0 40px rgba(0, 255, 65, 0.3);
+        }
+
+        .topic-title {
+            font-size: 2.5rem;
+            color: #00ffff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #00ffff;
+        }
+
+        .topic-description {
+            font-size: 1.2rem;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .nav-dots {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 3;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #00ff41;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #00ffff;
+            transform: scale(1.3);
+            box-shadow: 0 0 10px #00ffff;
+        }
+
+        /* ===== CODE FLOW ANIMATION ===== */
+        .code-flow-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            z-index: 1000;
+        }
+
+        .flowing-code {
+            position: absolute;
+            color: #00ff41;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            white-space: nowrap;
+            animation: flowDown 10s linear infinite;
+        }
+
+        @keyframes flowDown {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .content-display {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            z-index: 1001;
+            padding: 50px;
+            overflow-y: auto;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #ff0080;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 1002;
+        }
+        
+        /* ===== HOME BUTTON ===== */
+        .home-btn {
+            position: fixed;
+            top: 20px;
+            left: 30px;
+            color: #00ffff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1003;
+            text-shadow: 0 0 10px #00ffff;
+            animation: neon-pulse 1.5s ease-in-out infinite alternate;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: 1px solid #00ffff;
+            transition: all 0.3s ease;
+        }
+
+        .home-btn:hover {
+            background: rgba(0, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+        
+        /* ===== QUALIFICATIONS CONTENT STYLES ===== */
+        .qualification-item {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-left: 3px solid #00ff41;
+            background: rgba(0, 255, 65, 0.05);
+        }
+        
+        .qualification-title {
+            color: #00ffff;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+        
+        .qualification-details {
+            color: #ffffff;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .qualification-year {
+            color: #ff0080;
+            font-size: 1rem;
+        }
+
+        /* ===== UNIFIED CONTENT TEMPLATE ===== */
+        .content-template {
+            max-width: 900px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #0a0a0a, #1a1a2e);
+            border: 2px solid #00ff41;
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            box-shadow: 
+                0 0 30px rgba(0, 255, 65, 0.3),
+                inset 0 0 50px rgba(0, 255, 65, 0.1);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .content-template::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, #00ff41, #00ffff, #ff0080, #00ff41);
+            border-radius: 25px;
+            z-index: -1;
+            filter: blur(20px);
+            opacity: 0.7;
+            animation: border-glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes border-glow {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+
+        .content-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .content-title {
+            font-size: 3.5rem;
+            color: #00ffff;
+            text-shadow: 
+                0 0 10px #00ffff,
+                0 0 20px #00ffff,
+                0 0 30px #00ffff;
+            margin-bottom: 10px;
+            animation: title-glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes title-glow {
+            from {
+                text-shadow: 
+                    0 0 10px #00ffff,
+                    0 0 20px #00ffff;
+            }
+            to {
+                text-shadow: 
+                    0 0 20px #00ffff,
+                    0 0 30px #00ffff,
+                    0 0 40px #00ffff;
+            }
+        }
+
+        .content-body {
+            color: #ffffff;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            text-align: justify;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            position: relative;
+        }
+
+        .content-body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00ff41, transparent);
+            animation: scan-line 3s linear infinite;
+        }
+
+        @keyframes scan-line {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* ===== NEW ENHANCEMENTS ===== */
+        
+        /* Skills Matrix */
+        .skill-bar {
+            margin: 15px 0;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .skill-name {
+            color: #ffffff;
+            font-size: 1.1rem;
+        }
+
+        .skill-percent {
+            color: #00ff41;
+        }
+
+        .skill-progress {
+            width: 100%;
+            height: 8px;
+            background: rgba(0, 255, 65, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff41, #00ffff);
+            border-radius: 4px;
+            animation: fillBar 2s ease-in-out;
+        }
+
+        @keyframes fillBar {
+            from { width: 0%; }
+        }
+
+        /* Particles */
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.2;
+            }
+            50% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-200px) translateX(0);
+                opacity: 0;
+            }
+        }
+
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 3D Cube */
+        .cube-container {
+            width: 150px;
+            height: 150px;
+            margin: 50px auto;
+            perspective: 800px;
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate 10s infinite linear;
+        }
+
+        .face {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(0, 255, 65, 0.1);
+            border: 2px solid #00ff41;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+        }
+
+        .front { transform: translateZ(75px); }
+        .back { transform: translateZ(-75px) rotateY(180deg); }
+        .right { transform: translateX(75px) rotateY(90deg); }
+        .left { transform: translateX(-75px) rotateY(-90deg); }
+        .top { transform: translateY(-75px) rotateX(90deg); }
+        .bottom { transform: translateY(75px) rotateX(-90deg); }
+
+        @keyframes rotate {
+            from { transform: rotateX(0) rotateY(0); }
+            to { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        /* Scroll Progress */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #00ff41, #00ffff);
+            z-index: 10000;
+            transition: width 0.1s ease;
+        }
+
+        /* Terminal */
+        .terminal {
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #00ff41;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .terminal-header {
+            background: #00ff41;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .terminal-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .terminal-buttons span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .close-btn-terminal { background: #ff5f56; }
+        .minimize-btn { background: #ffbd2e; }
+        .maximize-btn { background: #27ca3f; }
+
+        .terminal-title {
+            color: #0a0a0a;
+            font-weight: bold;
+        }
+
+        .terminal-body {
+            padding: 15px;
+            color: #00ff41;
+            font-family: 'Courier New', monospace;
+        }
+
+        .terminal-line {
+            margin-bottom: 5px;
+        }
+
+        .terminal-input-line {
+            display: flex;
+            align-items: center;
+        }
+
+        .prompt {
+            color: #00ffff;
+            margin-right: 5px;
+        }
+
+        .terminal-input {
+            background: transparent;
+            border: none;
+            color: #00ff41;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            outline: none;
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress -->
+    <div class="scroll-progress"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="scan-line"></div>
+        <div class="hero-content">
+            <h1 class="glitch" data-text="B Akshay">B Akshay</h1>
+            <h2 class="title-3d">Student of Computer Science</h2>
+            <p><!-- Typewriter text will appear here --></p>
+            <div class="know-more" id="knowMoreBtn">Know About Me</div>
+        </div>
+        <div class="laptop-container">
+            <div class="laptop">
+                <div class="laptop-screen" id="codeScreen"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section class="about-section" id="aboutSection">
+        <div class="topics-container" id="topicsContainer"></div>
+        <div class="nav-dots" id="navDots"></div>
+    </section>
+
+    <!-- Code Flow Animation -->
+    <div class="code-flow-screen" id="codeFlowScreen"></div>
+
+    <!-- Content Display -->
+    <div class="content-display" id="contentDisplay">
+        <div class="close-btn" id="closeContentBtn">×</div>
+        <div id="contentArea"></div>
+    </div>
+
+    <script>
+        // Laptop Code Animation
+        const codeLines = [
+            "> npm init portfolio",
+            "> installing dependencies...",
+            "> react@18.2.0 ✓",
+            "> three.js ✓",
+            "> node.js ✓",
+            "> building components...",
+            "> deploying to cloud...",
+            "> portfolio v1.0.0 ready!",
+            "> welcome to my world...",
+            "> const passion = 'coding';",
+            "> let goals = 'infinity';",
+            "> while(alive) { code(); }",
+            "> system.status = 'ACTIVE';",
+            "> innovation.mode = 'ON';",
+            "> ready.for.challenges = true;",
+            "> _"
+        ];
+
+        const codeScreen = document.getElementById('codeScreen');
+        let currentLine = 0;
+
+        function typeCode() {
+            if (currentLine < codeLines.length) {
+                const line = document.createElement('div');
+                line.className = 'code-line';
+                line.textContent = codeLines[currentLine];
+                codeScreen.appendChild(line);
+                
+                codeScreen.scrollTop = codeScreen.scrollHeight;
+                currentLine++;
+                setTimeout(typeCode, 300);
+            } else {
+                setTimeout(() => {
+                    codeScreen.innerHTML = '';
+                    currentLine = 0;
+                    typeCode();
+                }, 2000);
+            }
+        }
+
+        // Initialize laptop animation
+        typeCode();
+
+        // About Me Navigation
+        const knowMoreBtn = document.getElementById('knowMoreBtn');
+        const aboutSection = document.getElementById('aboutSection');
+        const topicsContainer = document.getElementById('topicsContainer');
+        const navDots = document.getElementById('navDots');
+        const codeFlowScreen = document.getElementById('codeFlowScreen');
+        const contentDisplay = document.getElementById('contentDisplay');
+        const contentArea = document.getElementById('contentArea');
+        const closeContentBtn = document.getElementById('closeContentBtn');
+
+        // Define topics
+        const topics = [
+            { id: 'about', title: 'About Me', description: 'Personal background and introduction' },
+            { id: 'objective', title: 'Objective', description: 'Career goals and aspirations' },
+            { id: 'habits', title: 'Habits', description: 'Daily routines and practices' },
+            { id: 'contact', title: 'Contact', description: 'How to get in touch with me' },
+            { id: 'family', title: 'Family Background', description: 'Family history and values' },
+            { id: 'projects', title: 'Projects', description: 'My work and creations' },
+            { id: 'goals', title: 'Goals', description: 'Future plans and ambitions' },
+            { id: 'qualifications', title: 'Qualifications', description: 'My educational background and certifications' }
+        ];
+
+        // Create topic slides and navigation dots
+        topics.forEach((topic, index) => {
+            // Create topic slide
+            const slide = document.createElement('div');
+            slide.className = 'topic-slide';
+            slide.innerHTML = `
+                <div class="topic-card" data-topic="${topic.id}">
+                    <h3 class="topic-title">${topic.title}</h3>
+                    <p class="topic-description">${topic.description}</p>
+                </div>
+            `;
+            topicsContainer.appendChild(slide);
+
+            // Create navigation dot
+            const dot = document.createElement('div');
+            dot.className = 'dot';
+            dot.dataset.index = index;
+            navDots.appendChild(dot);
+        });
+
+        // Event Listeners
+        knowMoreBtn.addEventListener('click', () => {
+            document.querySelector('.hero').style.display = 'none';
+            aboutSection.style.display = 'block';
+            updateActiveDot(0);
+        });
+
+        document.querySelectorAll('.dot').forEach(dot => {
+            dot.addEventListener('click', () => {
+                const index = parseInt(dot.dataset.index);
+                topicsContainer.scrollTo({
+                    left: index * window.innerWidth,
+                    behavior: 'smooth'
+                });
+                updateActiveDot(index);
+            });
+        });
+
+        document.querySelectorAll('.topic-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const topicId = card.dataset.topic;
+                showCodeFlowAnimation().then(() => {
+                    showContent(topicId);
+                });
+            });
+        });
+
+        closeContentBtn.addEventListener('click', () => {
+            contentDisplay.style.display = 'none';
+        });
+
+        // Functions
+        function updateActiveDot(index) {
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        function showCodeFlowAnimation() {
+            return new Promise((resolve) => {
+                codeFlowScreen.style.display = 'block';
+                codeFlowScreen.innerHTML = '';
+                
+                for (let i = 0; i < 50; i++) {
+                    const codeEl = document.createElement('div');
+                    codeEl.className = 'flowing-code';
+                    codeEl.textContent = generateRandomCode();
+                    codeEl.style.left = Math.random() * 100 + 'vw';
+                    codeEl.style.animationDelay = Math.random() * 5 + 's';
+                    codeEl.style.animationDuration = (5 + Math.random() * 10) + 's';
+                    codeFlowScreen.appendChild(codeEl);
+                }
+                
+                setTimeout(() => {
+                    codeFlowScreen.style.display = 'none';
+                    resolve();
+                }, 2000);
+            });
+        }
+
+        function generateRandomCode() {
+    const codeSnippets = [
+        'function innovate() {',
+        'const creativity = true;',
+        'while(!succeed) { try(); }',
+        'class Portfolio {',
+        'export default skills;',
+        'async learn() {',
+        'if(challenge) { solve(); }',
+        'const growth = constant;',
+        'while(true) { code++; }',
+        'interface Future { bright: true }'
+    ];
+    return codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
+}
+
+// Skills Data
+const skills = [
+    { name: "Java", level: 40 },
+    { name: "Git", level: 35 },
+    { name: "Python", level: 20 }
+];
+
+function createSkillsSection() {
+    return `
+        <div style="margin: 30px 0;">
+            <h3 style="color: #00ffff; margin: 25px 0 15px 0;">🚀 Technical Skills</h3>
+            <div class="skills-container">
+                ${skills.map(skill => `
+                    <div class="skill-bar">
+                        <div class="skill-info">
+                            <span class="skill-name">${skill.name}</span>
+                            <span class="skill-percent">${skill.level}%</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" style="width: ${skill.level}%"></div>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `;
+}
+        function create3DCube() {
+            return `
+                <div class="cube-container">
+                    <div class="cube">
+                        <div class="face front">HTML</div>
+                        <div class="face back">CSS</div>
+                        <div class="face right">JS</div>
+                        <div class="face left">PY</div>
+                        <div class="face top">AI</div>
+                        <div class="face bottom">DEV</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createTerminal() {
+            return `
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-buttons">
+                            <span class="close-btn-terminal"></span>
+                            <span class="minimize-btn"></span>
+                            <span class="maximize-btn"></span>
+                        </div>
+                        <span class="terminal-title">akshay@portfolio:~</span>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="terminal-line">Welcome to my portfolio terminal!</div>
+                        <div class="terminal-line">Type 'help' for commands</div>
+                        <div class="terminal-line">Try: skills, projects, contact</div>
+                        <div class="terminal-input-line">
+                            <span class="prompt">$ </span>
+                            <input type="text" class="terminal-input" placeholder="Type command here..." id="terminalInput">
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function typeWriterEffect() {
+            const text = "A passionate student who is curious to understand about how corporate world works through my own hardwork.";
+            const heroText = document.querySelector('.hero p');
+            heroText.innerHTML = '';
+            
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    heroText.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 50);
+                }
+            }
+            setTimeout(type, 1000);
+        }
+
+        function createParticles() {
+            const particlesContainer = document.createElement('div');
+            particlesContainer.className = 'particles';
+            document.querySelector('.hero').appendChild(particlesContainer);
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.cssText = `
+                    position: absolute;
+                    width: ${Math.random() * 5 + 2}px;
+                    height: ${Math.random() * 5 + 2}px;
+                    background: ${Math.random() > 0.5 ? '#00ff41' : '#00ffff'};
+                    border-radius: 50%;
+                    left: ${Math.random() * 100}vw;
+                    top: ${Math.random() * 100}vh;
+                    opacity: ${Math.random() * 0.5 + 0.2};
+                    animation: float ${Math.random() * 10 + 5}s linear infinite;
+                `;
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        function addScrollProgress() {
+            const progressBar = document.querySelector('.scroll-progress');
+            
+            window.addEventListener('scroll', () => {
+                const winHeight = window.innerHeight;
+                const docHeight = document.documentElement.scrollHeight;
+                const scrollTop = window.pageYOffset;
+                const scrollPercent = (scrollTop / (docHeight - winHeight)) * 100;
+                progressBar.style.width = scrollPercent + '%';
+            });
+        }
+
+        function showContent(topicId) {
+            let contentHTML = '';
+            
+            if (topicId === 'about') {
+                contentHTML = `
+                    <div class="content-template">
+                        <div class="content-header">
+                            <h2 class="content-title">About Me</h2>
+                        </div>
+                        <div class="content-body">
+                            My name is B Akshay and I am from mangalore and i come from agriculture back ground. 
+                            I have done my masters from prestigious university but when it comes to skill and other technical areas i am self taught. 
+                            My source for that knowledge is you tube i may not have much certificate because i did not buy any course rather i learnt from you tube. I will be honest i may not much skilled as some other person or worker even so i am constantly preparing myself to be the best that i can be. So if you give me the the chance i will do my best to be useful for that organisation.
+                        </div>
+                    </div>
+                `;
+            } else if (topicId === 'objective') {
+                contentHTML = `
+                    <div class="content-template">
+                        <div class="content-header">
+                            <h2 class="content-title">Objective</h2>
+                        </div>
+                        <div class="content-body">
+                            <p>My objective as of now is to secure a good placement in the company. So i am thoroughly working hard for it .</p>
+                            
+                            <p>But i know what skill set and knowledge i have right now wont't be enough there is something most of us need to experience</p>
+                            
+                            <p>first handedly in order for us to grow and get wisdom on that thing, so i hope i will get that chance in your work enironment.</p>
+                            
+                            <p style="color: #00ff41; margin-top: 20px; text-align: center;">
+                                "Ready to learn, grow, and make meaningful contributions!"
+                            </p>
+                        </div>
+                    </div>
+                `;
+            } else if (topicId === 'habits') {
+                contentHTML = `
+                    <div class="content-template">
+                        <div class="content-header">
+                            <h2 class="content-title">Habits</h2>
+                        </div>
+                        <div class="content-body">
+                            <p>My habits have evolved significantly over time, reflecting my personal and professional growth:</p>
+                            
+                            <h3 style="color: #00ffff; margin: 20px 0 10px 0;">🎬 Entertainment Phase</h3>
+                            <p>During COVID lockdown after 10th standard, I developed a strong interest in:</p>
+                            <ul style="margin: 10px 0 20px 20px;">
+                                <li>Watching lots of movies</li>
+                                <li>Binge-watching web series</li>
+                                <li>Exploring anime content</li>
+                            </ul>
+                            
+                            <h3 style="color: #00ffff; margin: 20px 0 10px 0;">📚 Literary Interest</h3>
+                            <p>I also cultivated a reading habit:</p>
+                            <ul style="margin: 10px 0 20px 20px;">
+                                <li>Reading Kannada novels regularly</li>
+                                <li>Exploring regional literature</li>
+                            </ul>
+                            
+                            <h3 style="color: #00ffff; margin: 20px 0 10px 0;">💻 Professional Transformation</h3>
+                            <p>After joining MCA, my habits transformed significantly:</p>
+                            <ul style="margin: 10px 0 20px 20px;">
+                                <li>Shifted from entertainment to educational content</li>
+                                <li>Now constantly watching YouTube tutorials</li>
+                                <li>Focus on AI tools and API tutorials</li>
+                                <li>Continuous self-improvement in technology</li>
+                            </ul>
+                            
+                            <p style="color: #00ff41; margin-top: 20px; text-align: center; font-style: italic;">
+                                "From entertainment to education - constantly evolving my habits for professional growth!"
+                            </p>
+                        </div>
+                    </div>
+                `;
+            } else if (topicId === 'contact') {
+                contentHTML = `
+                    <div class="content-template">
+                        <div class="content-header">
+                            <h2 class="content-title">Contact Me</h2>
+                        </div>
+                        <div class="content-body">
+                            <p>Feel free to reach out to me through any of the following channels:</p>
+                            
+                            <div style="margin: 30px 0;">
+                                <h3 style="color: #00ffff; margin: 20px 0 10px 0;">📞 Phone & WhatsApp</h3>
+                                <div style="background: rgba(0, 255, 65, 0.1); padding: 15px; border-radius: 10px; border-left: 3px solid #00ff41;">
+                                    <p style="font-size: 1.4rem; color: #ffffff; margin: 0;">
+                                        +91 8310352967
+                                    </p>
+                                    <p style="color: #00ff41; margin: 5px 0 0 0;">
+                                        Available for calls and WhatsApp messages
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div style="margin: 30px 0;">
+                                <h3 style="color: #00ffff; margin: 20px 0 10px 0;">📧 Email</h3>
+                                <div style="background: rgba(0, 255, 255, 0.1); padding: 15px; border-radius: 10px; border-left: 3px solid #00ffff;">
+                                    <p style="font-size: 1.4rem; color: #ffffff; margin: 0;">
+                                        akshaybanari@gmail.com
+                                    </p>
+                                    <p style="color: #00ffff; margin: 5px 0 0 0;">
+                                        I check my email regularly
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div style="margin: 30px 0;">
+                                <h3 style="color: #00ffff; margin: 20px 0 10px 0;">📱 Telegram</h3>
+                                <div style="background: rgba(255, 0, 128, 0.1); padding: 15px; border-radius: 10px; border-left: 3px solid #ff0080;">
+                                    <p style="font-size: 1.4rem; color: #ffffff; margin: 0;">
+                                        @8310352967
+                                    </p>
+                                    <p style="color: #ff0080; margin: 5px 0 0 0;">
+                                        Available for quick messages
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            ${createTerminal()}
+                            
+                            <div style="margin-top: 40px; padding: 20px; background: rgba(0, 255, 65, 0.05); border-radius: 10px; text-align: center;">
+                                <p style="color: #00ff41; margin: 0; font-style: italic;">
+                                    "I'm always open to new opportunities and collaborations!"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (topicId === 'family') {
+                contentHTML = `
+                    <div class="content-template">
+                        <div class="content-header">
+                            <h2 class="content-title">Family Background</h2>
+                        </div>
+                        <div class="content-body">
+                            <p>I come from a traditional agricultural family in Mangalore where our livelihood is deeply connected to the land and hard work.</p>
+                            
+                            <h3 style="color: #00ffff; margin: 25px 0 15px 0;">🌿 Agricultural Roots</h3>
+                            <p>Our main source of income comes from <strong>arecanut cultivation</strong>. Our entire family - including my father, mother, sister, grandfather, and myself - works together to maintain our agricultural livelihood.</p>
+                            
+                            <h3 style="color: #00ffff; margin: 25px 0 15px 0;">💪 Family Work Ethic</h3>
+                            <p>We are a family that believes in hard work and collective effort. Everyone contributes to our agricultural work, which has taught me the value of dedication, perseverance, and teamwork from a young age.</p>
+                            
+                            <h3 style="color: #00ffff; margin: 25px 0 15px 0;">🏙️ Life in Bangalore</h3>
+                            <p>Being in Bangalore has been a significant adjustment for me. Coming from an active agricultural background where we're constantly working outdoors, sitting in one place the entire day feels quite boring and unnatural. I'm used to being physically active and engaged in various tasks throughout the day.</p>
+                            
+                            <h3 style="color: #00ffff; margin: 25px 0 15px 0;">💰 Agricultural Economics</h3>
+                            <p>One major challenge in agriculture that I've observed firsthand is the financial cycle:</p>
+                            <ul style="margin: 15px 0 20px 25px;">
+                                <li>We have to reinvest <strong>30-35% of our earnings</strong> back into agriculture</li>
+                                <li>This includes expenses for seeds, fertilizers, equipment, and labor</li>
+                                <li>As a result, we don't get to keep the entire profit from our hard work</li>
+                            </ul>
+                            
+                            <h3 style="color: #00ffff; margin: 25px 0 15px 0;">🎯 Driving Motivation</h3>
+                            <p>This financial reality is one of the key reasons I'm pursuing a job in the corporate world. If I can earn a monthly salary, I can:</p>
+                            <ul style="margin: 15px 0 20px 25px;">
+                                <li>Support our family's agricultural expenses</li>
+                                <li>Provide financial stability alongside our farming income</li>
+                                <li>Help reduce the burden of continuous reinvestment in agriculture</li>
+                                <li>Create a more secure financial future for my family</li>
+                            </ul>
+                            
+                            <div style="margin-top: 30px; padding: 20px; background: rgba(0, 255, 65, 0.05); border-radius: 10px; border-left: 4px solid #00ff41;">
+                                <p style="color: #00ff41; margin: 0; font-style: italic; text-align: center;">
+                                    "My agricultural background has taught me the value of hard work, patience, and perseverance - qualities I bring to everything I do."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (topicId === 'projects') {
+                contentHTML = `
+                    <div class="content-template">
+                        <div class="content-header">
+                            <h2 class="content-title">My Projects</h2>
+                        </div>
+                        <div class="content-body">
+                            <p>Here are some of the projects I've worked on, showcasing my programming skills and learning journey:</p>
+                            
+                            <div style="margin: 30px 0;">
+                                <h3 style="color: #00ffff; margin: 25px 0 15px 0;">🔗 GitHub Profile</h3>
+                                <div style="background: rgba(0, 255, 65, 0.1); padding: 20px; border-radius: 10px; border: 1px solid #00ff41; text-align: center;">
+                                    <p style="font-size: 1.3rem; color: #ffffff; margin: 0 0 15px 0;">
+                                        Check out my code and projects on GitHub:
+                                    </p>
+                                    <a href="https://github.com/akshaybanari" 
+                                       target="_blank" 
+                                       style="display: inline-block; 
+                                              background: linear-gradient(45deg, #00ff41, #00ffff);
+                                              color: #0a0a0a; 
+                                              padding: 12px 30px; 
+                                              border-radius: 25px; 
+                                              text-decoration: none; 
+                                              font-weight: bold; 
+                                              font-size: 1.2rem;
+                                              transition: all 0.3s ease;">
+                                        🌟 Visit My GitHub
+                                    </a>
+                                    <p style="color: #00ff41; margin: 15px 0 0 0; font-size: 1.1rem;">
+                                        https://github.com/akshaybanari
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div style="margin: 40px 0;">
+                                <h3 style="color: #00ffff; margin: 25px 0 15px 0;">🎯 IT Fest Management System</h3>
+                                <div style="background: rgba(0, 255, 255, 0.1); padding: 20px; border-radius: 10px; border: 1px solid #00ffff;">
+                                    <p style="color: #ffffff; margin-bottom: 15px;">
+                                        <strong>Project Description:</strong> A comprehensive management system for organizing and managing IT festivals and events.
+                                    </p>
+                                    
+                                    <p style="color: #ffffff; margin-bottom: 15px;">
+                                        <strong>Key Features:</strong>
+                                    </p>
+                                    <ul style="margin: 10px 0 20px 25px; color: #ffffff;">
+                                        <li>Event registration and management</li>
+                                        <li>Participant tracking system</li>
+                                        <li>Schedule management</li>
+                                        <li>Result declaration module</li>
+                                        <li>User-friendly interface</li>
+                                    </ul>
+                                    
+                                    <p style="color: #ffffff; margin-bottom: 15px;">
+                                        <strong>Technical Achievement:</strong> Built completely from scratch using DeepSeek AI assistance, demonstrating my ability to learn and implement complex systems with modern AI tools.
+                                    </p>
+                                    
+                                    <p style="color: #00ffff; font-style: italic; margin: 15px 0 0 0;">
+                                        "This project showcases my problem-solving skills and ability to work with AI tools to create practical solutions."
+                                    </p>
+                                </div>
+                            </div>
+
+                            ${create3DCube()}
+
+                            <div style="margin: 30px 0;">
+                                <h3 style="color: #00ffff; margin: 25px 0 15px 0;">🚀 Skills Demonstrated</h3>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
+                                    <div style="background: rgba(255, 0, 128, 0.1); padding: 15px; border-radius: 8px; text-align: center; border: 1px solid #ff0080;">
+                                        <p style="color: #ff0080; margin: 0; font-weight: bold;">Full-Stack Development</p>
+                                    </div>
+                                    <div style="background: rgba(0, 255, 65, 0.1); padding: 15px; border-radius: 8px; text-align: center; border: 1px solid #00ff41;">
+                                        <p style="color: #00ff41; margin: 0; font-weight: bold;">AI-Assisted Coding</p>
+                                    </div>
+                                    <div style="background: rgba(0, 255, 255, 0.1); padding: 15px; border-radius: 8px; text-align: center; border: 1px solid #00ffff;">
+                                        <p style="color: #00ffff; margin: 0; font-weight: bold;">Problem Solving</p>
+                                    </div>
+                                    <div style="background: rgba(255, 255, 0, 0.1); padding: 15px; border-radius: 8px; text-align: center; border: 1px solid #ffff00;">
+                                        <p style="color: #ffff00; margin: 0; font-weight: bold;">Project Management</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 30px; padding: 20px; background: rgba(0, 255, 65, 0.05); border-radius: 10px; text-align: center;">
+                                <p style="color: #00ff41; margin: 0; font-style: italic;">
+                                    "Continuously building and learning - each project is a step forward in my programming journey!"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (topicId === 'goals') {
+                contentHTML = `
+                    <div class="content-template">
+                        <div class="content-header">
+                            <h2 class="content-title">My Goals & Aspirations</h2>
+                        </div>
+                        <div class="content-body">
+                            <p style="text-align: center; font-size: 1.4rem; color: #00ffff; margin-bottom: 30px;">
+                                "At the end of the day, the goal is to lead a good and healthy life with a family."
+                            </p>
+                            
+                            <h3 style="color: #00ffff; margin: 25px 0 15px 0;">🎯 Core Life Goals</h3>
+                            <p>My ultimate aspiration is simple yet profound - to build a happy, healthy life surrounded by family. I believe that true success is measured by the quality of relationships and personal well-being.</p>
+                            
+                            <h3 style="color: #00ffff; margin: 25px 0 15px 0;">💼 Career Foundation</h3>
+                            <p>To achieve this life vision, I understand the importance of:</p>
+                            <ul style="margin: 15px 0 20px 25px;">
+                                <li><strong>Stable Employment:</strong> A consistent and secure job that provides growth opportunities</li>
+                                <li><strong>Financial Independence:</strong> Being self-reliant and capable of supporting my family's needs</li>
+                                <li><strong>Professional Development:</strong> Continuous learning and skill enhancement</li>
+                            </ul>
+                            
+                            <h3 style="color: #00ffff; margin: 25px 0 15px 0;">🌟 Driving Motivation</h3>
+                            <p>These fundamental needs are why I'm committed to giving my absolute best:</p>
+                            <div style="background: rgba(255, 0, 128, 0.1); padding: 20px; border-radius: 10px; border-left: 4px solid #ff0080; margin: 20px 0;">
+                                <p style="color: #ffffff; margin: 0; font-size: 1.2rem;">
+                                    "I will do my best to improve myself and prove myself to the people who believed in me."
+                                </p>
+                            </div>
+                            
+                            <h3 style="color: #00ffff; margin: 25px 0 15px 0;">🛣️ The Path Forward</h3>
+                            <p>My journey involves:</p>
+                            <ul style="margin: 15px 0 20px 25px;">
+                                <li>Constantly upgrading my technical skills</li>
+                                <li>Building a strong professional network</li>
+                                <li>Creating value in every opportunity I get</li>
+                                <li>Maintaining integrity and hard work as my core principles</li>
+                                <li>Balancing professional ambitions with personal values</li>
+                            </ul>
+
+                            <div style="margin: 30px 0; padding: 25px; background: linear-gradient(135deg, rgba(0, 255, 65, 0.1), rgba(0, 255, 255, 0.1)); border-radius: 15px; border: 1px solid #00ff41; text-align: center;">
+                                <h4 style="color: #00ffff; margin-bottom: 15px; font-size: 1.3rem;">My Commitment</h4>
+                                <p style="color: #ffffff; margin: 0; font-size: 1.1rem;">
+                                    Every day, I wake up with the determination to become a better version of myself - not just for my future, but for everyone who has supported me along this journey.
+                                </p>
+                            </div>
+
+                            <div style="margin-top: 30px; padding: 20px; background: rgba(0, 255, 65, 0.05); border-radius: 10px; text-align: center;">
+                                <p style="color: #00ff41; margin: 0; font-style: italic; font-size: 1.2rem;">
+                                    "Thank you for believing in me. I promise to work hard and make that belief worthwhile."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (topicId === 'qualifications') {
+                contentHTML = `
+                    <div class="content-template">
+                        <div class="content-header">
+                            <h2 class="content-title">Qualifications</h2>
+                        </div>
+                        <div class="content-body">
+                            <div style="color: #ffffff; font-size: 1.2rem; line-height: 1.8;">
+                                <div class="qualification-item">
+                                    <h3 class="qualification-title">Master of Computer Application</h3>
+                                    <p class="qualification-details">Reva University, Banglore</p>
+                                    <p class="qualification-year">2025-present</p>
+                                </div>
+                                
+                                <div class="qualification-item">
+                                    <h3 class="qualification-title">Bachelor of Computer Application</h3>
+                                    <p class="qualification-details">Vivekananda College of Arts, Science And Commerce, Dakshina Kannada</p>
+                                    <p class="qualification-year">2022-25</p>
+                                </div>
+                                
+                                <div class="qualification-item">
+                                    <h3 class="qualification-title">High School and Pre-University Education</h3>
+                                    <p class="qualification-details">Vani College Belthangady Dakshina kannada </p>
+                                    <p class="qualification-year">2017-2022</p>
+                                </div>
+
+                                <div class="qualification-item">
+                                    <h3 class="qualification-title">Primary School Education</h3>
+                                    <p class="qualification-details">Shree Rama School, Uppinangady  Dakshina kannada </p>
+                                    <p class="qualification-year">2011-2017</p>
+                                </div>
+                                
+                                <div class="qualification-item">
+                                    <h3 class="qualification-title">Certifications</h3>
+                                    <p class="qualification-details">Web Development Bootcamp - 2023</p>
+                                    <p class="qualification-details">Python Programming Certification - 2022</p>
+                                    <p class="qualification-details">Data Structures & Algorithms - 2023</p>
+                                </div>
+                                
+                                ${createSkillsSection()}
+                                
+                                <p style="color: #00ff41; margin-top: 30px; text-align: center;">
+                                    Continuously learning and expanding my skill set!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                contentHTML = `
+                    <div class="content-template">
+                        <div class="content-header">
+                            <h2 class="content-title">${getTopicTitle(topicId)}</h2>
+                        </div>
+                        <div class="content-body">
+                            <p>This is where your content for <strong>${getTopicTitle(topicId)}</strong> will appear.</p>
+                            <p>When you're ready, provide me with the specific content for this section, and I'll update it accordingly.</p>
+                            <p style="color: #00ff41; margin-top: 20px; text-align: center;">↓ Your content will be displayed here ↓</p>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            contentArea.innerHTML = contentHTML;
+            contentDisplay.style.display = 'block';
+            homeBtn.style.display = 'block';
+
+            // Initialize terminal functionality if it exists
+            setTimeout(() => {
+                const terminalInput = document.getElementById('terminalInput');
+                if (terminalInput) {
+                    terminalInput.addEventListener('keypress', function(e) {
+                        if (e.key === 'Enter') {
+                            const command = this.value.toLowerCase();
+                            this.value = '';
+                            
+                            const terminalBody = this.closest('.terminal-body');
+                            const newLine = document.createElement('div');
+                            newLine.className = 'terminal-line';
+                            newLine.textContent = `$ ${command}`;
+                            terminalBody.insertBefore(newLine, this.parentElement);
+                            
+                            // Handle commands
+                            handleTerminalCommand(command, terminalBody);
+                        }
+                    });
+                }
+            }, 100);
+        }
+
+        function handleTerminalCommand(command, terminalBody) {
+            const responseLine = document.createElement('div');
+            responseLine.className = 'terminal-line';
+            
+            switch(command) {
+                case 'help':
+                    responseLine.textContent = 'Available commands: skills, projects, contact, clear';
+                    break;
+                case 'skills':
+                    responseLine.textContent = 'My skills: Java,Git, AI Tools';
+                    break;
+                case 'projects':
+                    responseLine.textContent = 'Check out my GitHub: https://github.com/akshaybanari';
+                    break;
+                case 'contact':
+                    responseLine.textContent = 'Phone: +91 8310352967 | Email: akshaybanari@gmail.com';
+                    break;
+                case 'clear':
+                    const lines = terminalBody.querySelectorAll('.terminal-line');
+                    lines.forEach(line => {
+                        if (!line.querySelector('.terminal-input')) {
+                            line.remove();
+                        }
+                    });
+                    return;
+                default:
+                    responseLine.textContent = `Command not found: ${command}. Type 'help' for available commands.`;
+            }
+            
+            terminalBody.insertBefore(responseLine, terminalBody.lastElementChild);
+        }
+
+        function getTopicTitle(topicId) {
+            const topic = topics.find(t => t.id === topicId);
+            return topic ? topic.title : 'Unknown Topic';
+        }
+        
+        // Add Home Button to Content Display
+        const homeBtn = document.createElement('div');
+        homeBtn.className = 'home-btn';
+        homeBtn.textContent = '⌂ Home';
+        homeBtn.style.display = 'none';
+        document.body.appendChild(homeBtn);
+
+        // Home button functionality
+        homeBtn.addEventListener('click', () => {
+            contentDisplay.style.display = 'none';
+            aboutSection.style.display = 'none';
+            document.querySelector('.hero').style.display = 'flex';
+            homeBtn.style.display = 'none';
+        });
+
+        // Also hide home button when closing content with X
+        closeContentBtn.addEventListener('click', () => {
+            contentDisplay.style.display = 'none';
+            homeBtn.style.display = 'none';
+        });
+
+        // Initialize enhanced features
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            addScrollProgress();
+            typeWriterEffect();
+        });
+    </script>
+</body>
+</html>
